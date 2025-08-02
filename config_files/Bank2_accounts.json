@@ -1,0 +1,14 @@
+[
+    {
+        "account_id": "ACCabc",
+        "balance": 2400.0
+    },
+    {
+        "account_id": "ACCdef",
+        "balance": 100500.0
+    },
+    {
+        "account_id": "ACClmn",
+        "balance": 40
+    }
+]

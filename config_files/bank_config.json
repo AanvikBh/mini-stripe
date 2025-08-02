@@ -1,0 +1,13 @@
+[
+    {
+        "bank_name":"Bank1",
+        "host":"localhost",
+        "port":50052
+       
+    },
+    {
+        "bank_name":"Bank2",
+        "host":"localhost",
+        "port":50053
+    }
+]

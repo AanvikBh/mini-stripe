@@ -1,0 +1,20 @@
+[
+    {
+        "bank_name": "Bank2",
+        "account_id": "ACCabc",
+        "username": "abc",
+        "password": "abcd"
+    },
+    {
+        "bank_name": "Bank2",
+        "account_id": "ACCdef",
+        "username": "def",
+        "password": "defg"
+    }, 
+    {
+        "bank_name": "Bank2",
+        "account_id": "ACClmn",
+        "username": "lmn",
+        "password": "lmno"
+    }
+]

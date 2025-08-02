@@ -1,0 +1,147 @@
+
+syntax = "proto3";
+
+package payment;
+
+// Bank Service Definition
+service BankService {
+  rpc CheckBalance (BalanceRequest) returns (BalanceResponse) {}
+  rpc ProcessWithdraw (WithdrawRequest) returns (TransactionResponse) {}
+  rpc ProcessDeposit (DepositRequest) returns (TransactionResponse) {}
+  rpc ProcessTransfer (TransactionRequest) returns (TransactionResponse) {}
+  rpc Authenticate (AuthRequest) returns (AuthResponse) {}
+  rpc TwoPhaseCommit (TwoPhaseRequest) returns (TwoPhaseResponse) {}
+  rpc RollbackTransaction (WithdrawRequest) returns (TransactionResponse) {}
+}
+
+// Payment Gateway Service Definition
+service PaymentGateway {
+  rpc Authenticate_Gateway (AuthRequest) returns (AuthResponse) {}
+  rpc ProcessWithdraw (WithdrawRequest) returns (TransactionResponse) {}
+  rpc ProcessDeposit (DepositRequest) returns (TransactionResponse) {}
+  rpc ProcessTransfer (TransactionRequest) returns (TransactionResponse) {}
+  rpc CheckClientBalance (ClientBalanceRequest) returns (ClientBalanceResponse) {}
+  rpc NotifyBankStatus (BankStatusRequest) returns (BankStatusResponse) {}
+}
+
+message WithdrawRequest {
+  string session_token = 1;
+  string from_account = 2;
+  string from_bank = 3;
+  double amount = 4;
+  string transaction_id = 5;
+  string idempotency_key = 6;
+  string username = 7;
+  string password = 8;
+}
+
+message TransactionRequest {
+  string session_token = 1;
+  string from_account = 2;
+  string from_bank = 3;
+  string to_account = 4;
+  string to_bank = 5;
+  double amount = 6;
+  string transaction_id = 7;
+  string idempotency_key = 8;
+  string username = 9;
+  string password = 10;
+}
+
+message DepositRequest {
+  string session_token = 1;
+  string to_account = 2;
+  string to_bank = 3;
+  double amount = 4;
+  string transaction_id = 5;
+  string idempotency_key = 6;
+  string username = 7;
+  string password = 8;
+}
+
+message TwoPhaseRequest {
+  string session_token = 1;
+  string account = 2;
+  string bank = 3;
+  double amount = 4;
+  string transaction_id = 5;
+  string idempotency_key = 6;
+  string transaction_type = 7;
+}
+
+message TransactionResponse {
+  bool success = 1;
+  string message = 2;
+  // string transaction_id = 3;
+}
+
+// Transaction Type Enum
+enum TransactionType {
+  WITHDRAW = 0;
+  DEPOSIT = 1;
+  TRANSFER = 2;
+}
+
+
+message TwoPhaseResponse {
+  bool confirmation = 1;
+}
+
+// Authentication Messages
+message AuthRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  bool success = 1;
+  string message = 2;
+  map<string, string> session_tokens = 3; // Changed to a dictionary
+}
+
+// Messages for Bank Service
+message BalanceRequest {
+  string username = 1;
+  string account_id = 2;
+  string session_token = 3;
+}
+
+message BalanceResponse {
+  double balance = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message ClientBalanceRequest {
+  string session_token = 1;
+  string username = 2;
+  string bank_name = 3;
+  string account_id = 4;
+}
+
+message ClientBalanceResponse {
+  bool success = 1;
+  string message = 2;
+  double balance = 3;
+}
+
+message BankStatusRequest {
+  string bank_name = 1;
+  bool status = 2; // True = connected, False = disconnected
+}
+
+message BankStatusResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+
+// # Next, let's compile the proto file (this would be done via command line)
+// # python3 -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. payment.proto
+// # This will generate payment_pb2.py and payment_pb2_grpc.py
+// # These files will be used in the client and server implementations
+// # The client will use the payment_pb2.py file to create messages
+// # The server will use the payment_pb2_grpc.py file to create a server
+// # The server will also use the payment_pb2.py file to create messages
+// # The server will implement the BankService and PaymentGateway services
+// # The client will implement the client side of the BankService and PaymentGateway services
